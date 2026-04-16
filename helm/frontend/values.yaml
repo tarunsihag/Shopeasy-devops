@@ -1,0 +1,12 @@
+replicaCount: 1
+
+image:
+  repository: 080434618664.dkr.ecr.ap-south-1.amazonaws.com/shopeasy/frontend
+  tag: "v1"
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+
+containerPort: 80

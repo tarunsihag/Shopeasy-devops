@@ -1,0 +1,3 @@
+frontendService: shopeasy-frontend-frontend
+productService: shopeasy-product-product
+orderService: shopeasy-order-order

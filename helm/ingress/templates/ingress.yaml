@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shopeasy-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/products(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.productService }}
+                port:
+                  number: 3001
+          - path: /api/orders(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.orderService }}
+                port:
+                  number: 3002
+          - path: /(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Values.frontendService }}
+                port:
+                  number: 80
